@@ -79,7 +79,7 @@ updates:
       time: "06:00"
       timezone: "Europe/Berlin"
     open-pull-requests-limit: 10
-    # mysql-connector-j 26.x is the new release-numbering line; re-check compat (Boot 4.1, Java 21) before letting it in.
+    # mysql-connector-j 26.x is the new release-numbering line; re-check compat (Boot 4.2, Java 25) before letting it in.
     ignore:
       - dependency-name: "com.mysql:mysql-connector-j"
         versions: [">=26.0.0"]
@@ -100,6 +100,15 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Europe/Berlin"
+    # Images follow the project's Java LTS line: the runtime is a deliberate LTS
+    # choice, and the build-stage JDK is coupled to java.version (JDK 23+ needs
+    # <proc>full</proc> for Lombok — see AGENTS.md gotchas). Dependabot cannot
+    # express "same Maven version but JDK 25 tag", so both are bumped by hand
+    # with each Java upgrade. Next: Java 29 LTS — delete these holds in that PR.
+    ignore:
+      - dependency-name: "eclipse-temurin"
+        versions: [">=26"]
+      - dependency-name: "maven"
     commit-message:
       prefix: "deps"
 
