@@ -42,7 +42,7 @@ flowchart TB
 | Node | Technology | Purpose | Redundancy |
 |---|---|---|---|
 | Reverse proxy / TLS | Self-hosted (domain `concertjournal.de`, backend also via `api.concertjournal.de`) | TLS termination, routing to app | Single host |
-| App | One Docker image: `eclipse-temurin:21-jre-alpine` + `ConcertJournalAPI.jar` + SPA `dist/` at `/app/static/`; `apk upgrade` at build keeps OS packages patched (Trivy gate) | Serves SPA and REST API same-origin on :8080 | Single instance; graceful shutdown; container healthcheck via `/actuator/health` |
+| App | One Docker image: `eclipse-temurin:25-jre-alpine` + `ConcertJournalAPI.jar` + SPA `dist/` at `/app/static/`; `apk upgrade` at build keeps OS packages patched (Trivy gate) | Serves SPA and REST API same-origin on :8080 | Single instance; graceful shutdown; container healthcheck via `/actuator/health` |
 | Database | `mysql:8.0` container, shared `mysql-data` volume | Persistent storage | None — single node (volume backup is the safety net) |
 | Image registry | `registry.wielandseb.app` | Stores multi-arch CI-built images and is re-scanned weekly (Monday cron) for CVEs disclosed after a release | Self-hosted |
 

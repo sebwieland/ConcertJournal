@@ -10,7 +10,7 @@ RUN npm ci --prefer-offline --no-audit
 COPY frontend/ ./
 RUN npm run build
 
-FROM --platform=$BUILDPLATFORM maven:3.10.0-eclipse-temurin-21-alpine AS backend-build
+FROM --platform=$BUILDPLATFORM maven:3.10.0-eclipse-temurin-25-alpine AS backend-build
 WORKDIR /app
 COPY backend/pom.xml ./
 RUN mvn dependency:go-offline -B -T 1C \
@@ -25,7 +25,7 @@ RUN mvn package -DskipTests -T 1C \
     -Dmaven.source.skip=true && \
     test -f target/ConcertJournalAPI-0.0.1-SNAPSHOT.jar
 
-FROM eclipse-temurin:21-jre-alpine AS production
+FROM eclipse-temurin:25-jre-alpine AS production
 WORKDIR /app
 
 RUN addgroup -g 1001 -S appgroup && \

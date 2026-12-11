@@ -14,8 +14,7 @@
     <name>ConcertJournalAPI</name>
     <description>Web App to track where you&apos;ve seen which band.</description>
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 <dependencies>
@@ -160,6 +159,10 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.16.0</version>
                 <configuration>
+                    <!-- JDK 23+ disables implicit annotation processing; without
+                         this Lombok silently does nothing (cannot find symbol
+                         on every generated getter/setter) -->
+                    <proc>full</proc>
                     <compilerArgs>
                         <arg>-g</arg>
                         <arg>-parameters</arg>
