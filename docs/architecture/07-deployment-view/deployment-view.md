@@ -26,7 +26,7 @@ flowchart TB
             App["app container\n(Spring Boot JAR + SPA static)\n:8080"]
             MySQL[("mysql:8.0 container\nvolume: mysql-data")]
         end
-        Registry["Private registry\nregistry.wielandseb.synology.me"]
+        Registry["Private registry\nregistry.wielandseb.app"]
         Prom["Prometheus\n(optional scraper)"]
     end
 
@@ -44,7 +44,7 @@ flowchart TB
 | Reverse proxy / TLS | Self-hosted (domain `concertjournal.de`, backend also via `api.concertjournal.de`) | TLS termination, routing to app | Single host |
 | App | One Docker image: `eclipse-temurin:21-jre-alpine` + `ConcertJournalAPI.jar` + SPA `dist/` at `/app/static/` | Serves SPA and REST API same-origin on :8080 | Single instance; graceful shutdown; container healthcheck via `/actuator/health` |
 | Database | `mysql:8.0` container, shared `mysql-data` volume | Persistent storage | None — single node (volume backup is the safety net) |
-| Image registry | `registry.wielandseb.synology.me` | Stores multi-arch CI-built images | Self-hosted |
+| Image registry | `registry.wielandseb.app` | Stores multi-arch CI-built images | Self-hosted |
 
 > Uncertainty: the exact production topology (unified same-origin container per `docker-compose.yml`
 > profile `production` vs. split frontend/backend via `api.concertjournal.de`) is ambiguous in the
