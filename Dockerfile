@@ -30,6 +30,7 @@ WORKDIR /app
 
 RUN addgroup -g 1001 -S appgroup && \
     adduser -S -u 1001 -G appgroup appuser && \
+    apk upgrade --no-cache && \
     apk add --no-cache curl
 
 COPY --from=backend-build --chown=appuser:appgroup /app/target/ConcertJournalAPI-0.0.1-SNAPSHOT.jar /app/app.jar
