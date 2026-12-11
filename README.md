@@ -18,7 +18,7 @@ This repository contains both the frontend and backend components of the Concert
 ## Prerequisites
 
 - Docker and Docker Compose
-- Java 21 (for local backend development)
+- Java 25 (for local backend development)
 - Node.js 20 (for local frontend development)
 
 ## Development Approaches
