@@ -9,6 +9,9 @@ on:
       frontend:
         description: "True if frontend files changed"
         value: ${{ jobs.detect.outputs.frontend }}
+      docker:
+        description: "True if container/image build files changed"
+        value: ${{ jobs.detect.outputs.docker }}
 
 jobs:
   detect:
@@ -17,6 +20,7 @@ jobs:
     outputs:
       backend: ${{ steps.filter.outputs.backend }}
       frontend: ${{ steps.filter.outputs.frontend }}
+      docker: ${{ steps.filter.outputs.docker }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -32,3 +36,8 @@ jobs:
               - 'backend/**'
             frontend:
               - 'frontend/**'
+            docker:
+              - 'Dockerfile'
+              - 'docker-compose.yml'
+              - '.trivyignore'
+              - '.github/workflows/**'
