@@ -19,7 +19,7 @@
 | Production database is MySQL 8; Flyway is the only schema-change mechanism | Self-hosted MySQL on Docker volume; `db/migration` is source of truth |
 | H2 embedded DB must remain supported (default Spring profile) | Local development without Docker; *note: migration scripts use H2-flavoured SQL — see §11* |
 | Production runs as a single Docker container (frontend + backend unified, `/app/static/`) | Self-hosted single-service deployment; `SpaController.java`, `Dockerfile` |
-| Multi-arch images (amd64/arm64) required | Target host is an ARM-based Synology NAS (registry: `registry.wielandseb.synology.me`) |
+| Multi-arch images (amd64/arm64) required | Target host is an ARM-based Synology NAS (registry: `registry.wielandseb.app`) |
 | Public domain `concertjournal.de`; backend also reachable as `api.concertjournal.de` | Domain/infrastructure decision; drives cookie domain and SameSite handling |
 | `JWT_SECRET` provided via environment variable — application refuses to start without it | `JwtUtils.java` static initializer |
 | Spring Security convention: auth endpoints (`/login`, `/register`, `/logout`) live at the root without the `/api` prefix | `SecurityConfiguration.java` authorize rules |
